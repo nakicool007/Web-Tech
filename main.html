@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Search (TheMealDB)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Recipe Finder</h1>
+      <p class="subtitle">Search recipes using TheMealDB API</p>
+    </header>
+
+    <main class="container">
+      <!-- Search View -->
+      <section id="view-search" class="view">
+        <form id="search-form" class="search-form" novalidate>
+          <label for="keyword" class="label">Meal name</label>
+          <div class="search-row">
+            <input
+              id="keyword"
+              name="keyword"
+              type="text"
+              placeholder="e.g., Chicken, Pasta, Arrabiata"
+              autocomplete="off"
+            />
+            <button id="search-btn" type="submit">Search</button>
+          </div>
+          <p id="error" class="error" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div id="status" class="status" aria-live="polite"></div>
+
+        <section>
+          <h2 class="section-title">Results</h2>
+          <div id="results" class="grid" aria-label="Search results"></div>
+          <p id="no-results" class="muted"></p>
+        </section>
+      </section>
+
+      <!-- Detail View -->
+      <section id="view-detail" class="view hidden">
+        <button id="back-btn" class="back-btn" type="button">← Back to Results</button>
+
+        <article id="detail" class="detail-card" aria-label="Recipe detail"></article>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Powered by TheMealDB</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
